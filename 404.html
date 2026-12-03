@@ -16,6 +16,19 @@ h1{font-size:1.6rem;margin:.2em 0 .6em}h2{font-size:1.15rem;margin:1.6em 0 .3em;
 a{color:#b86e00}.btn{display:inline-block;margin-top:20px;padding:10px 22px;background:#ff9f0a;color:#fff;border-radius:999px;text-decoration:none;font-weight:700}
 .note{background:#fff3dc;border:1px solid #ffd58a;border-radius:12px;padding:12px 16px;font-size:.95rem}
 img{width:96px;height:96px}</style>
+<script>
+(function () {
+  // Backward compatibility for previously shared /p/<uuid>/ and /c/<slug>/ links.
+  // GitHub Pages serves this 404 file for these paths, so convert them to the
+  // query-string deep links understood by the catalog application.
+  var path = window.location.pathname;
+  var match = path.match(/^(.*)\\/(p|c)\\/([^/]+)\\/?$/i);
+  if (!match) return;
+  var target = new URL(match[1] + '/', window.location.origin);
+  target.searchParams.set(match[2].toLowerCase() === 'p' ? 'product' : 'category', decodeURIComponent(match[3]));
+  window.location.replace(target.toString());
+})();
+</script>
 </head>
 <body>
 <main style="text-align:center">
