@@ -89,12 +89,14 @@
 
   function categoryShareUrl(section) {
     const key = categoryKey(section);
-    return key ? new URL(`c/${encodeURIComponent(key)}/`, publicSiteBaseUrl()).toString() : buildPublicShareUrl();
+    return key ? buildPublicShareUrl({ category: key }) : buildPublicShareUrl();
   }
 
   function productShareUrl(item) {
     const id = String(item?.id || '').trim();
-    return id ? new URL(`p/${encodeURIComponent(id)}/`, publicSiteBaseUrl()).toString() : buildPublicShareUrl();
+    // GitHub Pages does not route /p/<id>/ to the app. Use the query-string
+    // deep-link format that app.js already resolves after products load.
+    return id ? buildPublicShareUrl({ product: id }) : buildPublicShareUrl();
   }
 
     return Object.freeze({
