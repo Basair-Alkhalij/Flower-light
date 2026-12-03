@@ -22,7 +22,7 @@ img{width:96px;height:96px}</style>
   // GitHub Pages serves this 404 file for these paths, so convert them to the
   // query-string deep links understood by the catalog application.
   var path = window.location.pathname;
-  var match = path.match(/^(.*)\\/(p|c)\\/([^/]+)\\/?$/i);
+  var match = path.match(/^(.*)\/(p|c)\/([^/]+)\/?$/i);
   if (!match) return;
   var target = new URL(match[1] + '/', window.location.origin);
   target.searchParams.set(match[2].toLowerCase() === 'p' ? 'product' : 'category', decodeURIComponent(match[3]));
